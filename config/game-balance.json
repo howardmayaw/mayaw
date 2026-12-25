@@ -1,0 +1,146 @@
+{
+  "startSheep": 12,
+  "phases": [
+    {
+      "name": "白天",
+      "until": 100
+    },
+    {
+      "name": "黃昏",
+      "until": 220
+    },
+    {
+      "name": "夜晚",
+      "until": 99999
+    }
+  ],
+  "siegeFrom": 270,
+  "buildings": {
+    "main": {
+      "name": "集會所",
+      "hp": 950,
+      "radius": 62,
+      "income": 5,
+      "pop": 6
+    },
+    "pen": {
+      "name": "羊舍",
+      "cost": 6,
+      "hp": 170,
+      "radius": 38,
+      "build": 5,
+      "income": 4,
+      "loot": 4,
+      "desc": "每 4 秒多一隻羊。被拆掉會被搶走羊"
+    },
+    "house": {
+      "name": "家屋",
+      "cost": 5,
+      "hp": 190,
+      "radius": 38,
+      "build": 5,
+      "pop": 5,
+      "desc": "可以多養 5 名勇士"
+    },
+    "range": {
+      "name": "射箭場",
+      "cost": 8,
+      "hp": 210,
+      "radius": 38,
+      "build": 6,
+      "desc": "蓋好後才能訓練弓手"
+    },
+    "tower": {
+      "name": "瞭望臺",
+      "cost": 9,
+      "hp": 260,
+      "radius": 34,
+      "build": 7,
+      "range": 220,
+      "damage": 9,
+      "cooldown": 1.0,
+      "desc": "自動射擊靠近的敵人",
+      "knock": 3
+    },
+    "fence": {
+      "name": "竹圍",
+      "cost": 2,
+      "hp": 150,
+      "radius": 45,
+      "build": 2,
+      "desc": "擋住敵人，自己人可以通過"
+    }
+  },
+  "units": {
+    "spear": {
+      "name": "長矛勇士",
+      "cost": 2,
+      "hp": 62,
+      "damage": 10,
+      "cooldown": 0.9,
+      "range": 50,
+      "speed": 74,
+      "train": 2.2,
+      "knock": 5
+    },
+    "archer": {
+      "name": "弓手",
+      "cost": 3,
+      "hp": 36,
+      "damage": 9,
+      "cooldown": 1.3,
+      "range": 175,
+      "speed": 70,
+      "train": 2.8,
+      "knock": 3
+    },
+    "hero": {
+      "name": "頭目",
+      "hp": 260,
+      "damage": 22,
+      "cooldown": 0.9,
+      "range": 56,
+      "speed": 84,
+      "respawn": 20,
+      "knock": 18
+    }
+  },
+  "cry": {
+    "radius": 280,
+    "seconds": 8,
+    "cooldown": 30,
+    "speed": 1.3,
+    "damage": 1.5
+  },
+  "wild": {
+    "first": 14,
+    "every": 26,
+    "herd": 3,
+    "max": 6,
+    "speed": 120
+  },
+  "ai": {
+    "normal": {
+      "think": 2.6,
+      "income": 0.8,
+      "firstAttack": 90,
+      "army": [
+        6,
+        11,
+        16,
+        22
+      ]
+    },
+    "hard": {
+      "think": 1.3,
+      "income": 1.0,
+      "firstAttack": 65,
+      "army": [
+        6,
+        11,
+        16,
+        22
+      ]
+    }
+  }
+}

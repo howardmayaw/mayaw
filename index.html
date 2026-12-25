@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>戰羽</title>
+<meta name="claude:search" content="《戰羽》是一款瀏覽器即時戰略遊戲。玩家用羊當資源，蓋羊舍、家屋、射箭場和瞭望臺，訓練長矛勇士與弓手，和對面的部落對打。戰場從白天打到黑夜，可以選擇四種臺灣原住民族語。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#17110d;overflow:hidden}
+#game{height:100%}
+canvas{display:block;outline:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#2a1d15,#120c09);color:#f3e6cc;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;transition:opacity .5s;z-index:2}
+#load b{font-size:64px;letter-spacing:.08em}
+#load p{margin:6px 0 34px;font-size:18px;color:#d9c49a}
+#rail{width:min(420px,70vw);height:12px;border-radius:6px;background:#0c0806;overflow:hidden;border:1px solid #6b4d38}
+#bar{height:100%;width:0;background:#b3262a;transition:width .25s}
+#pct{margin-top:12px;font-size:16px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="load"><b>戰羽</b><p>縱谷部落戰記</p><div id="rail"><div id="bar"></div></div><div id="pct">0%</div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

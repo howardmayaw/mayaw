@@ -1,0 +1,12 @@
+{
+  "source": "原住民族語E樂園，財團法人原住民族語言研究發展基金會製作，CC BY-NC-SA 4.0",
+  "audioReady": false,
+  "ids": { "village": "24-04", "sheep": "07-04", "house": "12-01", "spear": "16-02", "bow": "16-01", "enemy": "05-12", "youth": "05-20", "night": "13-22", "dark": "11-30", "fight": "26-96", "hungry": "27-14", "share": "26-36", "thanks": "34-35", "happy": "29-05", "fast": "32-25", "fire": "11-17" },
+  "zh": { "village": "部落", "sheep": "羊", "house": "家", "spear": "矛", "bow": "弓", "enemy": "敵人", "youth": "青年", "night": "夜", "dark": "天黑", "fight": "打架", "hungry": "餓", "share": "分", "thanks": "謝謝", "happy": "高興", "fast": "很快", "fire": "火" },
+  "list": [
+    { "key": "amis", "code": 2, "name": "秀姑巒阿美語", "outfit": "amis", "w": { "village": "niyaroʼ", "sheep": "siri^", "house": "lomaʼ", "spear": "ʼidoc", "bow": "panaʼ", "enemy": "ʼada^", "youth": "kapah", "night": "lafii^", "dark": "masefad to ko toʼman", "fight": "mapapalo^", "hungry": "solep / cahiw", "share": "sakilac", "thanks": "aray", "happy": "lipahak", "fast": "tahenay", "fire": "lamal" } },
+    { "key": "bunun", "code": 22, "name": "郡群布農語", "outfit": "plain", "w": { "village": "asang", "sheep": "sidi", "house": "lumah", "spear": "bungan / baungan", "bow": "busulkavi", "enemy": "pais", "youth": "minduduaz", "night": "labian", "dark": "madumdum", "fight": "mapaludah", "hungry": "masauhzang", "share": "mahusil", "thanks": "uninang", "happy": "manaskal", "fast": "mabiskav", "fire": "sapuz" } },
+    { "key": "atayal", "code": 6, "name": "賽考利克泰雅語", "outfit": "plain", "w": { "village": "qalang", "sheep": "mit", "house": "ngasal", "spear": "kinziman / qinlisu", "bow": "bhuniq", "enemy": "paris", "youth": "mrkyas", "night": "bengi", "dark": "lhngan", "fight": "mtciriq", "hungry": "mʼuzyay", "share": "qmasuw", "thanks": "mhuway", "happy": "mqas", "fast": "helaw", "fire": "puniq" } },
+    { "key": "paiwan", "code": 25, "name": "中排灣語", "outfit": "plain", "w": { "village": "qinaljaan", "sheep": "sizi", "house": "umaq", "spear": "vuluq", "bow": "vetjelatan", "enemy": "qalja", "youth": "maqacuvucuvung", "night": "vengin", "dark": "masulem", "fight": "marivu", "hungry": "maculja", "share": "qemarut / penangalj", "thanks": "masalu", "happy": "maleva", "fast": "djaljav", "fire": "sapuy" } }
+  ]
+}

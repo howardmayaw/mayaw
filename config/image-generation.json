@@ -1,0 +1,172 @@
+[
+  {
+    "id": "amis-archer",
+    "category": "人物",
+    "description": "我方（阿美族服） 弓手",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_units.py",
+    "transparent": true,
+    "output": "src/art/amis-archer.webp",
+    "status": "完成"
+  },
+  {
+    "id": "amis-hero",
+    "category": "人物",
+    "description": "我方（阿美族服） 頭目",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_units.py",
+    "transparent": true,
+    "output": "src/art/amis-hero.webp",
+    "status": "完成"
+  },
+  {
+    "id": "amis-spear",
+    "category": "人物",
+    "description": "我方（阿美族服） 長矛勇士",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_units.py",
+    "transparent": true,
+    "output": "src/art/amis-spear.webp",
+    "status": "完成"
+  },
+  {
+    "id": "end-lose",
+    "category": "結局",
+    "description": "集會所倒了",
+    "generator": "Blender（bpy）",
+    "script": "art3d/endings.py",
+    "transparent": false,
+    "output": "src/art/end-lose.webp",
+    "status": "完成"
+  },
+  {
+    "id": "end-share",
+    "category": "結局",
+    "description": "兩個部落一起圍籬笆",
+    "generator": "Blender（bpy）",
+    "script": "art3d/endings.py",
+    "transparent": false,
+    "output": "src/art/end-share.webp",
+    "status": "完成"
+  },
+  {
+    "id": "end-take",
+    "category": "結局",
+    "description": "草原上的燈",
+    "generator": "Blender（bpy）",
+    "script": "art3d/endings.py",
+    "transparent": false,
+    "output": "src/art/end-take.webp",
+    "status": "完成"
+  },
+  {
+    "id": "end-yield",
+    "category": "結局",
+    "description": "對方頭目放下矛",
+    "generator": "Blender（bpy）",
+    "script": "art3d/endings.py",
+    "transparent": false,
+    "output": "src/art/end-yield.webp",
+    "status": "完成"
+  },
+  {
+    "id": "foe-archer",
+    "category": "人物",
+    "description": "對方 弓手",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_units.py",
+    "transparent": true,
+    "output": "src/art/foe-archer.webp",
+    "status": "完成"
+  },
+  {
+    "id": "foe-hero",
+    "category": "人物",
+    "description": "對方 頭目",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_units.py",
+    "transparent": true,
+    "output": "src/art/foe-hero.webp",
+    "status": "完成"
+  },
+  {
+    "id": "foe-spear",
+    "category": "人物",
+    "description": "對方 長矛勇士",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_units.py",
+    "transparent": true,
+    "output": "src/art/foe-spear.webp",
+    "status": "完成"
+  },
+  {
+    "id": "ground",
+    "category": "場景",
+    "description": "整張草原",
+    "generator": "Blender（bpy）",
+    "script": "art3d/terrain.py",
+    "transparent": false,
+    "output": "src/art/ground.webp",
+    "status": "完成"
+  },
+  {
+    "id": "plain-archer",
+    "category": "人物",
+    "description": "我方（素色） 弓手",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_units.py",
+    "transparent": true,
+    "output": "src/art/plain-archer.webp",
+    "status": "完成"
+  },
+  {
+    "id": "plain-hero",
+    "category": "人物",
+    "description": "我方（素色） 頭目",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_units.py",
+    "transparent": true,
+    "output": "src/art/plain-hero.webp",
+    "status": "完成"
+  },
+  {
+    "id": "plain-spear",
+    "category": "人物",
+    "description": "我方（素色） 長矛勇士",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_units.py",
+    "transparent": true,
+    "output": "src/art/plain-spear.webp",
+    "status": "完成"
+  },
+  {
+    "id": "props",
+    "category": "場景",
+    "description": "房子、羊、植物、燈",
+    "generator": "Blender（bpy）",
+    "script": "art3d/render_props.py",
+    "transparent": true,
+    "output": "src/art/props.webp",
+    "status": "完成"
+  },
+  {
+    "id": "title-amis",
+    "category": "標題",
+    "description": "勇士在山坡上看著夕陽下的部落",
+    "generator": "Blender（bpy）",
+    "script": "art3d/title.py",
+    "transparent": false,
+    "output": "src/art/title-amis.webp",
+    "status": "完成"
+  },
+  {
+    "id": "title-plain",
+    "category": "標題",
+    "description": "勇士在山坡上看著夕陽下的部落",
+    "generator": "Blender（bpy）",
+    "script": "art3d/title.py",
+    "transparent": false,
+    "output": "src/art/title-plain.webp",
+    "status": "完成"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "hit_small",
+    "description": "一般命中：閃白 0.03 秒、火花、輕微擠壓",
+    "trigger": "被長矛或箭打到",
+    "generator": "tween＋粒子",
+    "status": "完成"
+  },
+  {
+    "id": "hit_heavy",
+    "description": "頭目命中：大火花、擊退、揚塵、震動、停頓 0.045 秒",
+    "trigger": "頭目打中人",
+    "generator": "tween＋粒子＋停頓",
+    "status": "完成"
+  },
+  {
+    "id": "arrow",
+    "description": "箭：拋物線、影子、淡尾跡；射中建築會插 1.6 秒",
+    "trigger": "弓手或瞭望臺射擊",
+    "generator": "程式繪製",
+    "status": "完成"
+  },
+  {
+    "id": "dust_step",
+    "description": "腳步塵土：小塊柔邊塵土",
+    "trigger": "走路，每 0.3–0.5 秒",
+    "generator": "粒子",
+    "status": "完成"
+  },
+  {
+    "id": "war_cry",
+    "description": "戰吼：三圈擴散光圈、地面塵土、震動、停頓 0.08 秒；受鼓舞的人腳下發光",
+    "trigger": "按空白鍵",
+    "generator": "tween＋粒子",
+    "status": "完成"
+  },
+  {
+    "id": "build",
+    "description": "蓋房子：先立竹架，再由下往上長出來，旁邊揚塵",
+    "trigger": "蓋房子時",
+    "generator": "裁切動畫＋粒子",
+    "status": "完成"
+  },
+  {
+    "id": "burn",
+    "description": "受損：冒煙；體力低於 35% 時有火星",
+    "trigger": "建築體力低於 60%",
+    "generator": "粒子",
+    "status": "完成"
+  },
+  {
+    "id": "collapse",
+    "description": "倒塌：大團塵土、碎屑、震動、停頓；留下殘骸",
+    "trigger": "建築體力歸零",
+    "generator": "粒子＋圖片",
+    "status": "完成"
+  },
+  {
+    "id": "lamp",
+    "description": "留下的燈：一盞陶燈和暖光；附近越多，每盞越淡",
+    "trigger": "夜晚有人倒下後 2.1 秒",
+    "generator": "圖片＋加色光暈",
+    "status": "完成"
+  },
+  {
+    "id": "sky",
+    "description": "天色：白天、黃昏、夜晚漸變，加上雲影和暗角",
+    "trigger": "整局",
+    "generator": "色彩相乘",
+    "status": "完成"
+  }
+]

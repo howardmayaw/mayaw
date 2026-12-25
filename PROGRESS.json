@@ -1,0 +1,61 @@
+{
+  "gameType": "自訂：2D 即時戰略（建造、羊經濟、對戰）",
+  "initialScope": "單機對電腦，一張地圖，一局約 4 到 6 分鐘",
+  "currentStep": "13",
+  "currentQuestion": "作者試玩後的感想：操作、難度、配樂",
+  "completedSteps": [
+    "00",
+    "08",
+    "09",
+    "11",
+    "12"
+  ],
+  "stepStatus": {
+    "01": "completed_with_limitations",
+    "02": "awaiting_approval",
+    "03": "awaiting_approval",
+    "04": "awaiting_approval",
+    "05": "in_progress",
+    "06": "awaiting_approval",
+    "07": "awaiting_approval",
+    "08": "completed",
+    "09": "completed",
+    "10": "completed_with_limitations",
+    "11": "completed",
+    "12": "completed",
+    "13": "in_progress"
+  },
+  "answers": {
+    "coreLoop": "建造部落，羊只是經濟資源，兩邊對打",
+    "enemy": "虛構的部落",
+    "tone": "搞笑、熱血、嚴肅三種都要",
+    "ending": "可以選擇把羊分給對方",
+    "outfit": "帥的衣服，參考阿美族勇士",
+    "languages": "秀姑巒阿美、郡群布農、賽考利克泰雅、中排灣，來源是族語 E 樂園",
+    "excluded": "白螃蟹",
+    "artStyle": "比較重畫面，人物可以寫實一點",
+    "heroFeathers": "五根可以"
+  },
+  "pendingApprovals": [
+    "遊戲名稱《戰羽》",
+    "GDD.md v2.1",
+    "WORKFLOW.md",
+    "AGENTS.md 第 12.9 節中標示待確認的兩條",
+    "手感與難度",
+    "ART_BIBLE.md 的其他細節",
+    "配樂"
+  ],
+  "approvedDocuments": [],
+  "generatedAssets": [
+    "config/asset-manifest.json 所列的圖片和音樂"
+  ],
+  "blockers": [
+    "族語錄音：網站還連不上，檔案尚未下載"
+  ],
+  "deferredTasks": [
+    "族語錄音",
+    "真人試玩",
+    "itch.io 上架"
+  ],
+  "status": "in_progress"
+}

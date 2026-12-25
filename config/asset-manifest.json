@@ -1,0 +1,225 @@
+[
+  {
+    "id": "amis-archer",
+    "file": "src/art/amis-archer.webp",
+    "category": "人物",
+    "description": "我方（阿美族服） 弓手",
+    "width": 2048,
+    "height": 622,
+    "frames": 73,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "amis-hero",
+    "file": "src/art/amis-hero.webp",
+    "category": "人物",
+    "description": "我方（阿美族服） 頭目",
+    "width": 2048,
+    "height": 1036,
+    "frames": 79,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "amis-spear",
+    "file": "src/art/amis-spear.webp",
+    "category": "人物",
+    "description": "我方（阿美族服） 長矛勇士",
+    "width": 2048,
+    "height": 791,
+    "frames": 73,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "end-lose",
+    "file": "src/art/end-lose.webp",
+    "category": "結局",
+    "description": "集會所倒了",
+    "width": 1600,
+    "height": 900,
+    "frames": 1,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "end-share",
+    "file": "src/art/end-share.webp",
+    "category": "結局",
+    "description": "兩個部落一起圍籬笆",
+    "width": 1600,
+    "height": 900,
+    "frames": 1,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "end-take",
+    "file": "src/art/end-take.webp",
+    "category": "結局",
+    "description": "草原上的燈",
+    "width": 1600,
+    "height": 900,
+    "frames": 1,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "end-yield",
+    "file": "src/art/end-yield.webp",
+    "category": "結局",
+    "description": "對方頭目放下矛",
+    "width": 1600,
+    "height": 900,
+    "frames": 1,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "foe-archer",
+    "file": "src/art/foe-archer.webp",
+    "category": "人物",
+    "description": "對方 弓手",
+    "width": 2048,
+    "height": 556,
+    "frames": 73,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "foe-hero",
+    "file": "src/art/foe-hero.webp",
+    "category": "人物",
+    "description": "對方 頭目",
+    "width": 2048,
+    "height": 811,
+    "frames": 79,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "foe-spear",
+    "file": "src/art/foe-spear.webp",
+    "category": "人物",
+    "description": "對方 長矛勇士",
+    "width": 2048,
+    "height": 721,
+    "frames": 73,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "ground",
+    "file": "src/art/ground.webp",
+    "category": "場景",
+    "description": "整張草原",
+    "width": 3840,
+    "height": 1620,
+    "frames": 1,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "plain-archer",
+    "file": "src/art/plain-archer.webp",
+    "category": "人物",
+    "description": "我方（素色） 弓手",
+    "width": 2048,
+    "height": 566,
+    "frames": 73,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "plain-hero",
+    "file": "src/art/plain-hero.webp",
+    "category": "人物",
+    "description": "我方（素色） 頭目",
+    "width": 2048,
+    "height": 912,
+    "frames": 79,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "plain-spear",
+    "file": "src/art/plain-spear.webp",
+    "category": "人物",
+    "description": "我方（素色） 長矛勇士",
+    "width": 2048,
+    "height": 703,
+    "frames": 73,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "props",
+    "file": "src/art/props.webp",
+    "category": "場景",
+    "description": "房子、羊、植物、燈",
+    "width": 2048,
+    "height": 752,
+    "frames": 37,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "title-amis",
+    "file": "src/art/title-amis.webp",
+    "category": "標題",
+    "description": "勇士在山坡上看著夕陽下的部落",
+    "width": 1920,
+    "height": 1080,
+    "frames": 1,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "title-plain",
+    "file": "src/art/title-plain.webp",
+    "category": "標題",
+    "description": "勇士在山坡上看著夕陽下的部落",
+    "width": 1920,
+    "height": 1080,
+    "frames": 1,
+    "loadedBy": "src/assets.js",
+    "status": "完成"
+  },
+  {
+    "id": "music-title",
+    "file": "src/music/title.mp3",
+    "category": "音樂",
+    "description": "標題和分羊結局",
+    "loadedBy": "src/sound.js",
+    "generatedBy": "music/compose.py",
+    "status": "完成，待作者試聽"
+  },
+  {
+    "id": "music-day",
+    "file": "src/music/day.mp3",
+    "category": "音樂",
+    "description": "白天",
+    "loadedBy": "src/sound.js",
+    "generatedBy": "music/compose.py",
+    "status": "完成，待作者試聽"
+  },
+  {
+    "id": "music-dusk",
+    "file": "src/music/dusk.mp3",
+    "category": "音樂",
+    "description": "黃昏",
+    "loadedBy": "src/sound.js",
+    "generatedBy": "music/compose.py",
+    "status": "完成，待作者試聽"
+  },
+  {
+    "id": "music-night",
+    "file": "src/music/night.mp3",
+    "category": "音樂",
+    "description": "夜晚和其他結局",
+    "loadedBy": "src/sound.js",
+    "generatedBy": "music/compose.py",
+    "status": "完成，待作者試聽"
+  }
+]
