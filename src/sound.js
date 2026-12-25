@@ -7,6 +7,7 @@ export function unlock() {
   if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = muted ? 0 : 0.5; master.connect(ctx.destination); }
   if (ctx.state === 'suspended') ctx.resume();
 }
+export function sleep(on) { if (ctx) on ? ctx.suspend() : ctx.resume(); }
 export const isMuted = () => muted;
 export function setMuted(v) { muted = v; if (master) master.gain.value = v ? 0 : 0.5; if (voice) voice.muted = v; }
 
@@ -38,6 +39,7 @@ export const sfx = {
   no: () => limit('no', 200) && tone('square', 140, 110, 0, 0.14, 0.12),
   cry: () => { tone('sawtooth', 160, 330, 0, 0.55, 0.28); tone('sawtooth', 242, 495, 0, 0.55, 0.16); noise(0, 0.4, 0.2, 700); tone('sine', 110, 42, 0, 0.5, 0.5); },
   fall: () => { noise(0, 0.7, 0.6, 260); tone('sine', 120, 40, 0, 0.6, 0.5); },
+  alarm: () => { if (ctx) for (const i of [0, 1, 2]) tone('triangle', 520, 430, ctx.currentTime + i * 0.16, 0.12, 0.3); },
   order: () => tone('sine', 620, 760, 0, 0.09, 0.14)
 };
 // 配樂：每段的檔案比循環長一點，尾音和下一輪重疊，所以接縫聽不出來

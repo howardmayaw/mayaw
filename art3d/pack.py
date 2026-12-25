@@ -22,7 +22,7 @@ for look in ('amis-spear','amis-archer','amis-hero','foe-spear','foe-archer','fo
     if fs: pack(look,[(os.path.basename(f)[len(look)+1:-4],load(f),195,165+1.0*np.cos(np.radians(35))*75) for f in fs])
 BOT=dict(main=1.4,house=.95,range=.9,tower=1.0,frame=.95,pen=.8,penfront=.8,rubble=.8); it=[]
 for f in sorted(glob.glob('./props/*.png')):
-    n=os.path.basename(f)[:-4]; a=load(f); h_,w_=a.shape[:2]; e_=np.minimum(np.minimum(np.arange(w_)[None],np.arange(w_)[None,::-1]),np.minimum(np.arange(h_)[:,None],np.arange(h_)[::-1][:,None])); a[...,3]=(a[...,3]*np.clip(e_/16,0,1)).astype(np.uint8); b=BOT.get(n.rstrip('01'),.55); it.append((n,a,a.shape[1]/2,a.shape[0]-b*75))
+    n=os.path.basename(f)[:-4]; a=load(f); h_,w_=a.shape[:2]; e_=np.minimum(np.minimum(np.arange(w_)[None],np.arange(w_)[None,::-1]),np.minimum(np.arange(h_)[:,None],np.arange(h_)[::-1][:,None])); a[...,3]=(a[...,3]*np.clip(e_/16,0,1)).astype(np.uint8); b=1.9 if n.startswith('fence') else BOT.get(n.rstrip('01'),.55); it.append((n,a,a.shape[1]/2,a.shape[0]-b*75))
 pack('props',it,q=90)
 json.dump(D,open(f'{OUT}/frames.json','w'),separators=(',',':'))
 if os.path.exists('./ground.png'): Image.fromarray(np.clip(255*(np.asarray(Image.open('./ground.png').convert('RGB'))/255.)**.84,0,255).astype(np.uint8)).save(f'{OUT}/ground.webp',quality=82,method=6); print('ground',os.path.getsize(f'{OUT}/ground.webp')//1024,'KB')

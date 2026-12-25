@@ -158,14 +158,27 @@ def b_pen(g,foe,part):
         roof_quad(g,(-.95,.78,1.12),(.25,.78,1.12),(.25,-.02,.78),(-.95,-.02,.78),foe,520,L=.28)
         m=500; P=np.stack([R.normal(-.3,.33,m),R.normal(.3,.14,m),R.uniform(0,.06,m)],1); D=R.normal(0,1,(m,3))*[1,1,.12]; D/=np.linalg.norm(D,axis=1,keepdims=True); g.straw(P,D,np.tile([0,0,1.],(m,1)),R.uniform(.12,.25,m),.006,[C2('#c9ae66'),C2('#a88e4d')])
         g.box('plank',(.55,.32,.09),(.22,.08,.07),DWOOD*1.3)
-def b_fence(g,foe):
-    c=FBAM if foe else BAM
-    for k in range(17):
-        x=-.98+k*1.96/16; h=R.uniform(.92,1.12); y=R.normal(0,.015); r=.055*R.uniform(.9,1.1); g.tube('bamboo',(x,y,0),(x+R.normal(0,.02),y,h),r,c*R.uniform(.7,1.15),7,nodes=.24); g.tube('bamboo',(x,y,h),(x+.01,y-.02,h+.17),r,c*1.35,7,.004)
-    for z in (.32,.72): 
-        g.tube('wood',(-1.0,-.075,z),(1.0,-.075,z),.028,DWOOD*1.3,6)
-        for k in range(9): x=-.98+k*1.96/8; g.tube('wood',(x-.03,-.10,z-.04),(x+.03,-.10,z+.04),.012,C2('#8d7443'),4)
-    for x in (-.65,.65): g.tube('wood',(x,.5,0),(x,.02,.75),.03,WOOD,6)
+def b_fence(g,foe,arms='ew'):
+    """竹圍的一段或幾段。每一格從中心往東西南北伸出去，相鄰的格子剛好接起來。
+    遊戲裡一格是 1.84 公尺寬；鏡頭俯角 35 度，所以前後方向要 3.2 公尺長才會剛好一格。"""
+    c=FBAM if foe else BAM; X=.93; Y=1.62
+    def stake(x,y,t=0):
+        h=R.uniform(.94,1.12); r=.056*R.uniform(.9,1.1); q=x+t*h+R.normal(0,.02); g.tube('bamboo',(x,y,0),(q,y+R.normal(0,.02),h),r,c*R.uniform(.7,1.15),7,nodes=.24); g.tube('bamboo',(q,y,h),(q+t*.17+.01,y-.02,h+.17),r,c*1.35,7,.004)
+    if 'e' in arms or 'w' in arms:
+        x0,x1=(-X if 'w' in arms else 0),(X if 'e' in arms else 0); n=max(2,round((x1-x0)/.118))
+        for k in range(n+1): stake(x0+(x1-x0)*k/n,R.normal(0,.012))
+        for z in (.32,.72):
+            g.tube('wood',(x0,-.075,z),(x1,-.075,z),.028,DWOOD*1.3,6)
+            for k in range(1,n,2): x=x0+(x1-x0)*k/n; g.tube('wood',(x-.03,-.10,z-.04),(x+.03,-.10,z+.04),.012,C2('#8d7443'),4)
+        g.tube('wood',((x0+x1)/2,.5,0),((x0+x1)/2,.02,.75),.03,WOOD,6)
+    if 'n' in arms or 's' in arms:
+        y0,y1=(-Y if 's' in arms else 0),(Y if 'n' in arms else 0); n=max(2,round((y1-y0)/.125)); sd=-1 if foe else 1; ln=.42*sd   # 竹尖往敵人那一側斜出去，撐桿在自己這一側
+        for k in range(n+1): stake(R.normal(0,.03)-ln*.4,y0+(y1-y0)*k/n,ln)
+        for z in (.32,.72):
+            g.tube('wood',(ln*(z-.4)+sd*.07,y0,z),(ln*(z-.4)+sd*.07,y1,z),.028,DWOOD*1.3,6)
+            for k in range(1,n,2): y=y0+(y1-y0)*k/n; g.tube('wood',(ln*(z-.4)+sd*.10,y-.03,z-.04),(ln*(z-.4)+sd*.10,y+.03,z+.04),.012,C2('#8d7443'),4)
+        for y in ((y0+y1)/2-.7,(y0+y1)/2+.7) if y1-y0>2 else ((y0+y1)/2,): g.tube('wood',(sd*.42,y,0),(ln*.32,y,.78),.032,WOOD,6)
+    if ('n' in arms or 's' in arms) and ('e' in arms or 'w' in arms): g.tube('wood',(0,0,0),(0,0,1.28),.085,WOOD if not foe else C2('#4a443b'),9,.07)
 def b_rubble(g,foe,s=1.0):
     c=FBAM if foe else BAM
     for k in range(int(26*s)):

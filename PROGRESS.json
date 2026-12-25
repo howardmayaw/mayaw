@@ -35,11 +35,12 @@
     "excluded": "白螃蟹",
     "artStyle": "比較重畫面，人物可以寫實一點",
     "heroFeathers": "五根可以",
-    "publicUrl": "https://howardmayaw.github.io/mayaw/"
+    "publicUrl": "https://howardmayaw.github.io/mayaw/",
+    "feedbackV04": "加強遊戲邏輯、不要有反人類的行為、木寨的方向不對"
   },
   "pendingApprovals": [
     "遊戲名稱《戰羽》",
-    "GDD.md v2.1",
+    "GDD.md v2.2",
     "WORKFLOW.md",
     "AGENTS.md 第 12.9 節中標示待確認的兩條",
     "手感與難度",

@@ -1,7 +1,7 @@
 import sys, os, math, time, json
 from figure import *; import poses
 PPM=75; RW,RH=390,330; out='./units'; os.makedirs(out,exist_ok=True)
-DIRS=[0,45,90,135,180]
+DIRS=[0,45,90,135,180,225,270,315]
 from bpy_extras.object_utils import world_to_camera_view as w2c
 from mathutils import Vector
 def border(sc,A):
@@ -19,7 +19,7 @@ for look in sys.argv[1:]:
     camera(sc,RW/PPM,35,(0,0,1.0)); g=mesh(sc,'g',[[-9,-9,0],[9,-9,0],[9,9,0],[-9,9,0]],[[0,1,2,3]]); g.is_shadow_catcher=True
     t=time.time(); n=0
     for an,fr in P.items():
-        dd=[45] if an=='die' else ([45,90] if an=='cry' and not hero else DIRS)
+        dd=[45,315] if an=='die' else ([45,90,270,315] if an=='cry' and not hero else DIRS)
         for i,p in enumerate(fr):
             A.set(p)
             for d in dd:

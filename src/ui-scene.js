@@ -20,11 +20,12 @@ export class UiScene extends Phaser.Scene {
     this.hud = this.add.container().setVisible(false);
     const on = (e, f) => { this.g.events.on(e, f, this); this.events.once('shutdown', () => this.g.events.off(e, f, this)); };
     on('begin', this.startHud); on('pick', this.onPick); on('say', s => this.toastMsg(s));
-    on('built', k => k === 'pen' && this.advance(1)); on('trained', () => this.advance(2)); on('command', t => { if (t === 'point') this.advance(3); if (t === 'attack') this.advance(4); });
+    on('built', k => k === 'pen' && this.learn('pen')); on('trained', () => this.learn('train')); on('command', t => this.learn(t === 'point' ? 'move' : t));
+    on('alarm', o => { this.toastMsg(`${o.isBuilding ? cfg.buildings[o.kind].name + '被攻擊了' : '頭目快撐不住了'}！按 H 過去看`); this.ping = { x: o.x, y: o.y, until: this.time.now + 5000 }; });
     on('caught', () => { if (!this.gotWild) { this.gotWild = true; this.toastMsg('野羊帶回家了！對面也會來搶'); } });
     on('lost', k => k === 'pen' && this.toastMsg('羊舍被拆了！快回防'));
-    on('phase', this.onPhase); on('over', this.showOver);
-    on('pause', p => { if (!p) { this.pauseBox?.destroy(); this.free('pause'); return; } this.pauseBox = this.modal('pause', 460, 400, [this.txt(640, 222, '暫停', 38, INK, true), this.button('pause', 640, 306, 250, 58, '繼續', () => this.g.togglePause()), this.button('pause', 640, 382, 250, 58, '重新開始', () => this.g.again(), 0x7a5a3c), this.button('pause', 640, 458, 250, 58, shakeName(), c => { this.registry.set('shake', this.registry.get('shake') === false); c.label.setText(shakeName()); }, 0x4a3426, 21)]); });
+    on('nearDawn', () => this.showBanner('天快亮了', '再一分鐘。集會所傷得比較輕的一方贏', 2600)); on('phase', this.onPhase); on('over', this.showOver);
+    on('pause', p => { if (!p) { this.pauseBox?.destroy(); this.free('pause'); return; } this.pauseBox = this.modal('pause', 460, 400, [this.txt(640, 222, '暫停', 38, INK, true), this.button('pause', 640, 306, 250, 58, '繼續', () => this.g.togglePause()), this.button('pause', 640, 382, 250, 58, '重新開始', c => { if (c.sure) return this.g.again(); c.sure = true; c.label.setText('再按一次就重來'); }, 0x7a5a3c, 22), this.button('pause', 640, 458, 250, 58, shakeName(), c => { this.registry.set('shake', this.registry.get('shake') === false); c.label.setText(shakeName()); }, 0x4a3426, 21)]); });
     on('mute', () => this.muteTxt?.setText(sound.isMuted() ? '聲音：關' : '聲音：開'));
     this.showTitle();
   }
@@ -82,11 +83,11 @@ export class UiScene extends Phaser.Scene {
     const card = (i, x, key, kind, unit, fn) => {
       const d = unit ? cfg.units[kind] : cfg.buildings[kind], c = this.add.container(x, 663), bg = plate(this, 0, 0, 116, 102, 9), rim = plate(this, 0, 0, 116, 102, 9, 0xffffff, 1, 2);
       c.paint = (over, on) => { bg.setTint(on ? 0xe09a2c : over ? 0x6b4d38 : 0x4a3426); rim.setTint(on ? 0xffe6a8 : 0x7a5c44); };
-      const pic = unit ? icon(this, -24, -8, `${L.outfit}-${kind}`, kind === 'archer' ? 'attack2_45' : 'idle0_45', 62, 70) : icon(this, -22, -9, 'props', kind + '0', kind === 'tower' ? 60 : 66, 62);
+      const pic = unit ? icon(this, -24, -8, `${L.outfit}-${kind}`, kind === 'archer' ? 'attack2_45' : 'idle0_45', 62, 70) : icon(this, -22, -9, 'props', kind === 'fence' ? 'fence-ew0' : kind + '0', kind === 'tower' ? 60 : 66, 62);
       const w = WORDS[kind] ? L.w[WORDS[kind]].split(' / ')[0] : '';
-      c.add([bg, rim, pic, this.txt(-50, -40, key, 15, GOLD, true), this.txt(26, -16, `${d.cost}`, 25, GOLD, true), icon(this, 47, -16, 'props', 'sheep0w0', 25, 20), this.txt(26, 8, unit ? '' : '', 14), this.txt(0, w ? 25 : 33, d.name, 17, '#ffffff', true), this.txt(0, 42, w, 13, '#f3dcae')]);
-      if (unit) { c.qty = this.txt(26, 6, '', 14, '#ffffff'); c.add(c.qty); }
-      c.setSize(116, 102).setInteractive({ useHandCursor: true }).on('pointerover', () => { c.over = true; this.tip.setText(unit ? `${d.name}：體力 ${d.hp}，攻擊 ${d.damage}` : `${d.name}：${d.desc}`); }).on('pointerout', () => { c.over = false; this.tip.setText(''); }).on('pointerdown', p => p.leftButtonDown() && fn());
+      c.add([bg, rim, pic, this.txt(-50, -40, key, 15, GOLD, true), this.txt(26, -16, `${d.cost}`, 25, GOLD, true), icon(this, 47, -16, 'props', 'sheep0w0', 25, 20), this.txt(26, 8, unit ? '' : '', 14), this.txt(0, w ? 23 : 33, d.name, 17, '#ffffff', true), this.txt(0, 41, w, 15, '#f3dcae')]);
+      if (unit) { c.qty = this.txt(26, 5, '', 15, '#ffffff'); c.add(c.qty); }
+      c.setSize(116, 102).setInteractive({ useHandCursor: true }).on('pointerover', () => { c.over = true; }).on('pointerout', () => { c.over = false; this.tip.setText(''); }).on('pointerdown', p => { if (p.leftButtonDown()) fn(); else if (unit && p.rightButtonDown() && rules.cancelTrain(this.g.b, 0, kind)) { sound.sfx.order(); this.toastMsg(`取消一名${d.name}，羊退回來了`); } });
       Object.assign(c, { kind, unit, cost: d.cost }); h.add(c); this.cards.push(c);
     };
     KINDS.forEach((k, i) => card(i, 284 + i * 122, String(i + 1), k, false, () => this.g.choose(k)));
@@ -95,17 +96,20 @@ export class UiScene extends Phaser.Scene {
     this.cryBtn = this.button('hud', 1186, 698, 168, 32, '戰吼 空白鍵', () => this.g.cry(), 0x8a5a14, 17); h.add([this.atk, this.def, this.cryBtn]);
     const land = this.add.image(12, 621, 'ground').setOrigin(0).setDisplaySize(200, 84); this.map = this.add.graphics(); this.mapBack = this.add.graphics(); h.add([this.mapBack, land, this.map]); this.mapBack.fillStyle(0x0e0a07).fillRect(9, 618, 206, 90);
     const mz = this.add.zone(112, 663, 200, 86).setInteractive(); const go = p => { if (!p.isDown) return; this.g.look((p.x / RES - 12) / 200 * rules.WORLD.w, (p.y / RES - 621) / 84 * rules.WORLD.h); }; mz.on('pointerdown', go).on('pointermove', go);
-    this.tip = this.txt(640, 588, '', 18); this.hint = this.txt(640, 104, '', 25, GOLD, true); this.adviceTxt = this.txt(640, 104, '', 23, GOLD, true); this.nudge = plate(this, this.cards[1].x, this.cards[1].y, 122, 108, 11, 0xffe08a, 0, 4); this.lastSheep = this.g.b.teams[0].sheep; this.full = false; this.toast = this.txt(640, 150, '', 24, '#ffffff', true).setAlpha(0);
-    this.banner = this.add.container(640, 300).setAlpha(0); this.bannerTxt = this.txt(0, 0, '', 50, '#ffffff', true); this.bannerSub = this.txt(0, 56, '', 25, GOLD, true); const band = this.add.image(0, 22, 'band'); this.banner.add([band, this.bannerTxt, this.bannerSub]);
+    h.add(this.button('hud', 62, 588, 100, 28, '回部落 H', () => this.g.goHome(), 0x4a3426, 15));
+    this.tip = this.txt(640, 588, '', 19); this.hint = this.txt(640, 104, '', 25, GOLD, true); this.adviceTxt = this.txt(640, 104, '', 23, GOLD, true); this.nudge = plate(this, this.cards[1].x, this.cards[1].y, 122, 108, 11, 0xffe08a, 0, 4); this.lastSheep = this.g.b.teams[0].sheep; this.full = false; this.toast = this.txt(640, 150, '', 24, '#ffffff', true).setAlpha(0);
+    this.banner = this.add.container(640, 218).setAlpha(0); this.bannerTxt = this.txt(0, 0, '', 44, '#ffffff', true); this.bannerSub = this.txt(0, 48, '', 24, GOLD, true); const band = this.add.image(0, 20, 'band').setScale(1, 0.86); this.banner.add([band, this.bannerTxt, this.bannerSub]);
     h.add([this.nudge, this.adviceTxt, this.tip, this.hint, this.toast, this.banner]);
-    this.step = 0; this.advance(0);
+    this.did = new Set(this.registry.get('demo') ? ['pen', 'train', 'move', 'attack'] : []); this.learn();
     this.showBanner(L.w.village.split(' / ')[0], '守住我們的部落', 1500);
   }
 
-  advance(n) {
-    if (n !== this.step) return; this.step = n + 1;
-    this.hint.setText(['', '點「羊舍」，再點亮起來的空地', '按 Q 訓練長矛勇士', '點地圖任何地方，隊伍就會過去。中央草原有野羊可以搶', '人夠多了就按 G 進攻，三分之一的人會先去搶羊舍', ''][this.step] || '');
-    if (this.step >= 3) { this.hintT?.remove(); this.hintT = this.time.delayedCall(9000, () => this.hint.setText('')); }
+  // 教學：做過的就不再提，順序不同也沒關係
+  learn(what) {
+    if (what) { if (this.did.has(what)) return; this.did.add(what); }
+    const next = ['pen', 'train', 'move', 'attack'].find(k => !this.did.has(k)), late = next === 'move' || next === 'attack';
+    this.hint.setText({ pen: '先點下面的「羊舍」，再點亮起來的空地', train: '按 Q 訓練長矛勇士', move: '點一下草地，隊伍就會過去。中央草原有野羊可以搶', attack: '人夠多了就按 G 進攻，或直接點對面的房子' }[next] || '');
+    this.hintT?.remove(); if (late) this.hintT = this.time.delayedCall(11000, () => this.hint.setText(''));
   }
   // 羊變多時，讓左上角的數字跳一下，地圖上就不用一直飄字
   gainPop(n) {
@@ -140,6 +144,8 @@ export class UiScene extends Phaser.Scene {
     q.fillStyle(0x000000, 0.5).fillRect(504, 48, 132, 9).fillRect(644, 48, 132, 9).fillStyle(0xe8603c).fillRect(504 + 132 * (1 - f(0)), 48, 132 * f(0), 9).fillStyle(0x7fa6c8).fillRect(644, 48, 132 * f(1), 9);
     for (const c of this.cards) {
       const ok = c.unit ? !rules.whyNotTrain(b, 0, c.kind) : T.sheep >= c.cost; c.setAlpha(ok || this.g.pick === c.kind ? 1 : 0.5); c.paint(c.over, this.g.pick === c.kind);
+      // 滑到卡片上：現在不能用的話，直接說差什麼
+      if (c.over && !this.g.pick) { const d = c.unit ? cfg.units[c.kind] : cfg.buildings[c.kind], why = c.unit ? rules.whyNotTrain(b, 0, c.kind) : T.sheep < c.cost ? `還差 ${c.cost - T.sheep} 隻羊` : '', q = c.unit && T.queue[c.kind === 'archer' ? 'range' : 'main'].length; const s = `${d.name}：${c.unit ? `體力 ${d.hp}，攻擊 ${d.damage}` : d.desc}${why ? `（${why}）` : q ? '（按右鍵取消一名）' : ''}`; if (this.tip.text !== s) this.tip.setText(s); }
       if (c.unit) { const n = T.queue[c.kind === 'archer' ? 'range' : 'main'].length; c.qty.setText(n ? `訓練 ${n}` : ''); }
     }
     const o = T.order.type; for (const [btn, k] of [[this.atk, 'attack'], [this.def, 'hold']]) if (btn.on1 !== (o === k)) { btn.on1 = o === k; btn.paint(false, btn.on1); }
@@ -151,6 +157,7 @@ export class UiScene extends Phaser.Scene {
     for (const x of b.buildings) m.fillStyle(x.team ? 0x7fa6c8 : 0xe8603c).fillRect(at(x.x)[0] - 3, 621 + x.y * k - 3, x.kind === 'main' ? 9 : 5, x.kind === 'main' ? 9 : 5);
     for (const u of b.units) { m.fillStyle(u.team ? 0xcfe2f2 : 0xffd23c); dot(...at(u.x, u.y), u.kind === 'hero' ? 3.2 : 1.9); }
     m.fillStyle(0xffffff); for (const s of b.wild) dot(...at(s.x, s.y), 2);
+    if (this.ping && this.time.now < this.ping.until) { const [x, y] = at(this.ping.x, this.ping.y), r = 5 + (this.time.now / 60) % 9; m.lineStyle(2, 0xff3b2a, 1).strokeRect(x - r, y - r, r * 2, r * 2); }
     m.lineStyle(1.5, 0xffffff, 0.9).strokeRect(12 + this.g.vx * k, 621 + this.g.vy * k, 1280 * k, 606 * k);
   }
 
@@ -171,7 +178,7 @@ export class UiScene extends Phaser.Scene {
   showOver(winner) {
     this.hud.setVisible(false); this.free('hud');
     const w = this.g.lang.w;
-    if (winner) { sound.music('night'); return void this.ending('lose', [this.left(176, '集會所倒了', 60, '#ffffff', true), this.left(252, '他們帶走了羊，留下一片安靜。', 25), ...this.stats(), this.button('end', 206, 560, 260, 66, '再戰一次', () => this.g.again()), ...this.foot()]); }
+    if (winner) { sound.music('night'); return void this.ending('lose', [this.left(176, this.g.b.over.dawn ? '天亮了' : '集會所倒了', 60, '#ffffff', true), this.left(252, this.g.b.over.dawn ? '我們的集會所傷得比較重，他們先回家了。' : '他們帶走了羊，留下一片安靜。', 25), ...this.stats(), this.button('end', 206, 560, 260, 66, '再戰一次', () => this.g.again()), ...this.foot()]); }
     sound.music('night');
     this.ending('yield', [
       this.left(160, '他們的頭目放下了矛', 48, '#ffffff', true), this.left(246, '對面的羊舍早就空了，\n屋子裡全是餓著肚子的孩子。', 25), this.left(312, `${w.hungry}（餓）`, 25, GOLD, true), this.left(400, '你要怎麼做？', 27, '#ffffff', true),

@@ -30,7 +30,7 @@ export function think(b, ai, dt) {
   }
   // 3. 指揮：被打就回防，人夠了就進攻，平常去中央搶羊
   const goalSize = ai.army[Math.min(ai.wave, ai.army.length - 1)], n = army.length;
-  if (threat >= 2 && !ai.attacking) order(b, t, 'point', home.x + (t ? -260 : 260), 540);
+  if (threat >= 2 && !ai.attacking) order(b, t, 'hold');
   else if (ai.attacking) { if (n <= Math.max(2, goalSize * 0.3)) { ai.attacking = false; order(b, t, 'hold'); } }
   else if ((n >= goalSize && b.time > ai.firstAttack) || (popUsed(b, t) >= popCap(b, t) && popCap(b, t) >= 16)) { ai.attacking = true; ai.wave++; order(b, t, 'attack'); }
   else { const w = b.wild.find(s => s.team !== t); if (w && n >= 2) order(b, t, 'point', w.x, w.y); else if (b.teams[t].order.type !== 'hold') order(b, t, 'hold'); }
