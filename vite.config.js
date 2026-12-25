@@ -17,8 +17,8 @@ const pack = {
     }
     list.push([main.fileName, main.code.length]);
     const boot = fs.readFileSync('src/boot.js', 'utf8').replace('/*LIST*/[]', JSON.stringify(list));
-    this.emitFile({ type: 'asset', fileName: 'assets/boot.js', source: boot });
-    const html = bundle['index.html']; html.source = html.source.replace(/<script type="module"[^>]*><\/script>/, '').replace('</body>', '<script src="./assets/boot.js"></script>\n</body>');
+    const bootFile = this.getFileName(this.emitFile({ type: 'asset', name: 'boot.js', source: boot })); // 檔名帶編碼，更新後才不會抓到舊的快取
+    const html = bundle['index.html']; html.source = html.source.replace(/<script type="module"[^>]*><\/script>/, '').replace('</body>', `<script src="./${bootFile}"></script>\n</body>`);
   }
 };
 export default defineConfig({
