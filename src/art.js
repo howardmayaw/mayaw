@@ -12,9 +12,20 @@ const box = (c, x, y, w, h, f, r = 0) => { c.fillStyle = f; c.beginPath(); c.rou
 const poly = (c, pts, f) => { c.fillStyle = f; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fill(); };
 const line = (c, x1, y1, x2, y2, s, w) => { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
 
+// 圓角框先畫成圖片再染色。Phaser 的圓角框每一格都會重新拆成上千個三角形，畫面會變慢。
+export function plate(scene, x, y, w, h, r, color = 0xffffff, alpha = 1, line = 0) {
+  const key = `plate${w}x${h}r${r}l${line}`, p = 2;
+  canvas(scene, key, w + p * 2, h + p * 2, 2, c => {
+    c.beginPath(); c.roundRect(p, p, w, h, r); c.fillStyle = c.strokeStyle = '#fff';
+    if (line) { c.lineWidth = line; c.stroke(); } else c.fill();
+  });
+  return scene.add.image(x, y, key).setDisplaySize(w + p * 2, h + p * 2).setTint(color).setAlpha(alpha);
+}
+
 export function makeTextures(scene) {
   const Q = 3;
   canvas(scene, 'burst', 64, 64, 2, c => { const p = []; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r = i % 2 ? 8 : i % 4 ? 20 : 31; p.push([32 + Math.cos(a) * r, 32 + Math.sin(a) * r]); } poly(c, p, 'rgba(255,255,255,.95)'); });
+  canvas(scene, 'cell', 88, 88, 2, c => { c.beginPath(); c.roundRect(2, 2, 84, 84, 10); c.fillStyle = 'rgba(255,242,196,.16)'; c.fill(); c.strokeStyle = 'rgba(255,242,196,.3)'; c.lineWidth = 1.5; c.stroke(); });
   canvas(scene, 'chip', 14, 5, 2, c => box(c, 0, 0, 14, 5, '#fff', 1.5));
   canvas(scene, 'ring', 256, 256, 1, c => { c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 22; c.beginPath(); c.arc(128, 128, 112, 0, 7); c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 7; c.beginPath(); c.arc(128, 128, 120, 0, 7); c.stroke(); });
   canvas(scene, 'band', 960, 132, 1, c => { const g = c.createLinearGradient(0, 0, 960, 0); g.addColorStop(0, 'rgba(26,15,8,0)'); g.addColorStop(0.3, 'rgba(26,15,8,.66)'); g.addColorStop(0.7, 'rgba(26,15,8,.66)'); g.addColorStop(1, 'rgba(26,15,8,0)'); c.fillStyle = g; c.fillRect(0, 0, 960, 132); });

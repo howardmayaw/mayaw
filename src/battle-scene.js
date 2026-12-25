@@ -35,7 +35,7 @@ export class BattleScene extends Phaser.Scene {
     this.add.image(0, 0, 'ground').setOrigin(0).setDisplaySize(w, h);
     this.plants();
     this.clouds = [0, 1, 2, 3].map(i => this.add.image(i * 760, 200 + i % 2 * 480, 'cloud').setScale(3.4 + i % 3, 2.6).setAlpha(0.3).setDepth(5900));
-    this.grid = this.add.graphics().setDepth(1);
+    this.grid = this.add.graphics().setDepth(1); this.cells = Array.from({ length: 81 }, (_, i) => { const p = rules.cellCenter(0, i % 9, Math.floor(i / 9)); return this.add.image(p.x, p.y, 'cell').setDisplaySize(88, 88).setDepth(1).setVisible(false); });
     this.ghost = this.add.image(0, 0, 'props', 'house0').setVisible(false).setAlpha(0.75).setDepth(5000).setScale(TEX);
     this.flag = this.add.image(0, 0, 'ring').setTint(0xffe08a).setAlpha(0).setDepth(2);
     this.under = this.add.graphics().setDepth(4); this.trails = this.add.graphics().setDepth(3699); this.fx = createEffects(this); this.sway = { x: 0, y: 0 };
@@ -271,9 +271,9 @@ export class BattleScene extends Phaser.Scene {
   bar(x, y, w, f, color) { this.bars.fillStyle(0x120b07, 0.72).fillRect(x - w / 2 - 1, y - 1, w + 2, 5).fillStyle(color).fillRect(x - w / 2, y, w * Phaser.Math.Clamp(f, 0, 1), 3); }
 
   drawGhost() {
-    this.grid.clear(); this.ghost.setVisible(false);
-    if (!this.pick || this.mode !== 'play') return;
-    for (let c = 0; c < 9; c++) for (let r = 0; r < 9; r++) if (rules.canBuild(this.b, 0, this.pick, c, r)) { const p = rules.cellCenter(0, c, r); this.grid.fillStyle(0xfff2c4, 0.16).fillRoundedRect(p.x - 42, p.y - 42, 84, 84, 10).lineStyle(1.5, 0xfff2c4, 0.3).strokeRoundedRect(p.x - 42, p.y - 42, 84, 84, 10); }
+    const show = !!this.pick && this.mode === 'play'; this.grid.clear(); this.ghost.setVisible(false);
+    if (show || this.gridOn) this.cells.forEach((v, i) => v.setVisible(show && rules.canBuild(this.b, 0, this.pick, i % 9, Math.floor(i / 9))));
+    this.gridOn = show; if (!show) return;
     const p = this.input.activePointer, w = this.world(p), at = rules.cellAt(0, w.x, w.y);
     if (!at || this.scene.get('ui').covers(p)) return;
     const q = rules.cellCenter(0, at.c, at.r), ok = rules.canBuild(this.b, 0, this.pick, at.c, at.r) && this.b.teams[0].sheep >= cfg.buildings[this.pick].cost;

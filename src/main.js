@@ -7,3 +7,6 @@ window.game = new Phaser.Game({
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   disableContextMenu: true, scene: [BattleScene, UiScene]
 });
+
+// 載入途中視窗大小改變時，Phaser 可能沒跟上；容器一變就重新貼合。
+new ResizeObserver(() => window.game.isBooted && window.game.scale.refresh()).observe(document.getElementById('game'));

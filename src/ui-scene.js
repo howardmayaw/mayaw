@@ -3,7 +3,7 @@ import cfg from '../config/game-balance.json';
 import langs from '../config/languages.json';
 import * as rules from './battle.js';
 import { KINDS } from './battle-scene.js';
-import { FONT } from './art.js';
+import { FONT, plate } from './art.js';
 import { RES, TEX, icon } from './assets.js';
 import * as sound from './sound.js';
 
@@ -38,9 +38,9 @@ export class UiScene extends Phaser.Scene {
   covers(p) { const x = p.x / RES, y = p.y / RES; return this.zones.some(z => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h); }
 
   button(tag, x, y, w, h, label, fn, color = RED, size = 24) {
-    const c = this.add.container(x, y), bg = this.add.graphics();
-    c.paint = (over, on) => bg.clear().fillStyle(0x140c07, 0.45).fillRoundedRect(-w / 2, -h / 2 + 4, w, h, 10).fillStyle(on ? 0xe09a2c : over ? Phaser.Display.Color.ValueToColor(color).lighten(12).color : color).fillRoundedRect(-w / 2, -h / 2, w, h, 10);
-    c.paint(false); c.label = this.txt(0, 0, label, size, '#fff6e2', true); c.add([bg, c.label]);
+    const c = this.add.container(x, y), low = plate(this, 0, 4, w, h, 10, 0x140c07, 0.45), bg = plate(this, 0, 0, w, h, 10, color);
+    c.paint = (over, on) => bg.setTint(on ? 0xe09a2c : over ? Phaser.Display.Color.ValueToColor(color).lighten(12).color : color);
+    c.paint(false); c.label = this.txt(0, 0, label, size, '#fff6e2', true); c.add([low, bg, c.label]);
     c.setSize(w, h).setInteractive({ useHandCursor: true }).on('pointerover', () => c.paint(true, c.on1)).on('pointerout', () => c.paint(false, c.on1)).on('pointerdown', p => { if (p.leftButtonDown()) { sound.unlock(); fn(c); } });
     this.zone(tag, x, y, w, h); return c;
   }
@@ -70,21 +70,21 @@ export class UiScene extends Phaser.Scene {
 
   startHud() {
     const L = this.g.lang, h = this.hud.setVisible(true);
-    const top = this.add.graphics().fillStyle(DARK, 0.78).fillRoundedRect(12, 10, 318, 56, 12).fillRoundedRect(490, 10, 300, 56, 12);
+    const top = [plate(this, 171, 38, 318, 56, 12, DARK, 0.78), plate(this, 640, 38, 300, 56, 12, DARK, 0.78)];
     this.sheepTxt = this.txt(66, 38, '', 30, GOLD, true).setOrigin(0, 0.5); this.popTxt = this.txt(172, 38, '', 21).setOrigin(0, 0.5);
     this.phaseTxt = this.txt(640, 28, '', 22, '#ffffff', true); this.hpBar = this.add.graphics();
     this.muteTxt = null; const mute = this.button('hud', 1206, 38, 124, 44, sound.isMuted() ? '聲音：關' : '聲音：開', () => this.g.toggleMute(), 0x4a3426, 18); this.muteTxt = mute.label;
     const pause = this.button('hud', 1090, 38, 92, 44, '暫停', () => this.g.togglePause(), 0x4a3426, 18);
-    h.add([top, icon(this, 40, 38, 'props', 'sheep0w0', 46, 40), this.sheepTxt, this.popTxt, this.phaseTxt, this.hpBar, mute, pause]);
+    h.add([...top, icon(this, 40, 38, 'props', 'sheep0w0', 46, 40), this.sheepTxt, this.popTxt, this.phaseTxt, this.hpBar, mute, pause]);
     // 下方操作列
     this.zone('hud', 640, 664, 1280, 116); h.add([this.add.image(0, 606, 'wood').setOrigin(0).setDisplaySize(1280, 116), this.add.graphics().fillStyle(0x000000, 0.35).fillRect(0, 600, 1280, 6).fillStyle(RED).fillRect(0, 604, 1280, 3).fillStyle(0xe8dcc4, 0.8).fillRect(0, 607, 1280, 1)]);
     this.cards = [];
     const card = (i, x, key, kind, unit, fn) => {
-      const d = unit ? cfg.units[kind] : cfg.buildings[kind], c = this.add.container(x, 663), bg = this.add.graphics();
-      c.paint = (over, on, ok) => bg.clear().fillStyle(on ? 0xe09a2c : over ? 0x6b4d38 : 0x4a3426).fillRoundedRect(-58, -51, 116, 102, 9).lineStyle(2, on ? 0xffe6a8 : 0x7a5c44).strokeRoundedRect(-58, -51, 116, 102, 9);
+      const d = unit ? cfg.units[kind] : cfg.buildings[kind], c = this.add.container(x, 663), bg = plate(this, 0, 0, 116, 102, 9), rim = plate(this, 0, 0, 116, 102, 9, 0xffffff, 1, 2);
+      c.paint = (over, on) => { bg.setTint(on ? 0xe09a2c : over ? 0x6b4d38 : 0x4a3426); rim.setTint(on ? 0xffe6a8 : 0x7a5c44); };
       const pic = unit ? icon(this, -24, -8, `${L.outfit}-${kind}`, kind === 'archer' ? 'attack2_45' : 'idle0_45', 62, 70) : icon(this, -22, -9, 'props', kind + '0', kind === 'tower' ? 60 : 66, 62);
       const w = WORDS[kind] ? L.w[WORDS[kind]].split(' / ')[0] : '';
-      c.add([bg, pic, this.txt(-50, -40, key, 15, GOLD, true), this.txt(26, -16, `${d.cost}`, 25, GOLD, true), icon(this, 47, -16, 'props', 'sheep0w0', 25, 20), this.txt(26, 8, unit ? '' : '', 14), this.txt(0, w ? 25 : 33, d.name, 17, '#ffffff', true), this.txt(0, 42, w, 13, '#f3dcae')]);
+      c.add([bg, rim, pic, this.txt(-50, -40, key, 15, GOLD, true), this.txt(26, -16, `${d.cost}`, 25, GOLD, true), icon(this, 47, -16, 'props', 'sheep0w0', 25, 20), this.txt(26, 8, unit ? '' : '', 14), this.txt(0, w ? 25 : 33, d.name, 17, '#ffffff', true), this.txt(0, 42, w, 13, '#f3dcae')]);
       if (unit) { c.qty = this.txt(26, 6, '', 14, '#ffffff'); c.add(c.qty); }
       c.setSize(116, 102).setInteractive({ useHandCursor: true }).on('pointerover', () => { c.over = true; this.tip.setText(unit ? `${d.name}：體力 ${d.hp}，攻擊 ${d.damage}` : `${d.name}：${d.desc}`); }).on('pointerout', () => { c.over = false; this.tip.setText(''); }).on('pointerdown', p => p.leftButtonDown() && fn());
       Object.assign(c, { kind, unit, cost: d.cost }); h.add(c); this.cards.push(c);
@@ -95,7 +95,7 @@ export class UiScene extends Phaser.Scene {
     this.cryBtn = this.button('hud', 1186, 698, 168, 32, '戰吼 空白鍵', () => this.g.cry(), 0x8a5a14, 17); h.add([this.atk, this.def, this.cryBtn]);
     const land = this.add.image(12, 621, 'ground').setOrigin(0).setDisplaySize(200, 84); this.map = this.add.graphics(); this.mapBack = this.add.graphics(); h.add([this.mapBack, land, this.map]); this.mapBack.fillStyle(0x0e0a07).fillRect(9, 618, 206, 90);
     const mz = this.add.zone(112, 663, 200, 86).setInteractive(); const go = p => { if (!p.isDown) return; this.g.look((p.x / RES - 12) / 200 * rules.WORLD.w, (p.y / RES - 621) / 84 * rules.WORLD.h); }; mz.on('pointerdown', go).on('pointermove', go);
-    this.tip = this.txt(640, 588, '', 18); this.hint = this.txt(640, 104, '', 25, GOLD, true); this.adviceTxt = this.txt(640, 104, '', 23, GOLD, true); this.nudge = this.add.graphics(); this.lastSheep = this.g.b.teams[0].sheep; this.toast = this.txt(640, 150, '', 24, '#ffffff', true).setAlpha(0);
+    this.tip = this.txt(640, 588, '', 18); this.hint = this.txt(640, 104, '', 25, GOLD, true); this.adviceTxt = this.txt(640, 104, '', 23, GOLD, true); this.nudge = plate(this, this.cards[1].x, this.cards[1].y, 122, 108, 11, 0xffe08a, 0, 4); this.lastSheep = this.g.b.teams[0].sheep; this.full = false; this.toast = this.txt(640, 150, '', 24, '#ffffff', true).setAlpha(0);
     this.banner = this.add.container(640, 300).setAlpha(0); this.bannerTxt = this.txt(0, 0, '', 50, '#ffffff', true); this.bannerSub = this.txt(0, 56, '', 25, GOLD, true); const band = this.add.image(0, 22, 'band'); this.banner.add([band, this.bannerTxt, this.bannerSub]);
     h.add([this.nudge, this.adviceTxt, this.tip, this.hint, this.toast, this.banner]);
     this.step = 0; this.advance(0);
@@ -122,7 +122,7 @@ export class UiScene extends Phaser.Scene {
     if (this.hint.text || this.bannerOn) s = '';
     if (this.adviceTxt.text !== s) this.adviceTxt.setText(s);
     this.popTxt.setScale(used >= cap && !building ? 1 + Math.sin(this.time.now / 160) * 0.05 : 1);
-    const c = this.cards[1], q = this.nudge.clear(); if (kind && s) q.lineStyle(4, 0xffe08a, 0.55 + Math.sin(this.time.now / 160) * 0.45).strokeRoundedRect(c.x - 61, c.y - 54, 122, 108, 11);
+    this.nudge.setAlpha(kind && s ? 0.55 + Math.sin(this.time.now / 160) * 0.45 : 0);
   }
   toastMsg(s) { this.tweens.killTweensOf(this.toast); this.toast.setText(s).setAlpha(1); this.tweens.add({ targets: this.toast, alpha: 0, delay: 1700, duration: 400 }); }
   showBanner(a, b, ms) { this.bannerOn = true; this.bannerT?.remove(); this.bannerT = this.time.delayedCall(ms + 500, () => { this.bannerOn = false; }); this.bannerTxt.setText(a); this.bannerSub.setText(b); this.tweens.killTweensOf(this.banner); this.banner.setAlpha(0).setScale(1.25); this.tweens.add({ targets: this.banner, alpha: 1, scale: 1, duration: 260, ease: 'Back.out' }); this.tweens.add({ targets: this.banner, alpha: 0, delay: ms + 260, duration: 500 }); }
@@ -133,7 +133,8 @@ export class UiScene extends Phaser.Scene {
     if (!this.hud.visible || !this.g.b) return;
     const b = this.g.b, T = b.teams[0], used = rules.popUsed(b, 0), cap = rules.popCap(b, 0), ph = rules.phaseOf(b);
     if (T.sheep > this.lastSheep) this.gainPop(T.sheep - this.lastSheep); this.lastSheep = T.sheep;
-    this.sheepTxt.setText(`${T.sheep}`); this.advise(b, T, used, cap); this.popTxt.setText(`勇士 ${used} / ${cap}`).setColor(used >= cap ? '#ff9a7a' : '#ffffff');
+    this.sheepTxt.setText(`${T.sheep}`); this.advise(b, T, used, cap); this.popTxt.setText(`勇士 ${used} / ${cap}`);
+    const full = used >= cap; if (full !== this.full) { this.full = full; this.popTxt.setColor(full ? '#ff9a7a' : '#ffffff'); }
     this.phaseTxt.setText(`${cfg.phases[ph].name}　${Math.floor(b.time / 60)}:${String(Math.floor(b.time % 60)).padStart(2, '0')}`);
     const f = t => { const m = rules.mainOf(b, t); return m ? m.hp / m.max : 0; }, q = this.hpBar.clear();
     q.fillStyle(0x000000, 0.5).fillRect(504, 48, 132, 9).fillRect(644, 48, 132, 9).fillStyle(0xe8603c).fillRect(504 + 132 * (1 - f(0)), 48, 132 * f(0), 9).fillStyle(0x7fa6c8).fillRect(644, 48, 132 * f(1), 9);
@@ -145,9 +146,11 @@ export class UiScene extends Phaser.Scene {
     const hero = b.units.find(u => u.team === 0 && u.kind === 'hero'), cd = Math.ceil(T.cryAt - b.time);
     this.cryBtn.label.setText(!hero ? `頭目休息 ${Math.max(0, Math.ceil(T.heroAt - b.time))}` : cd > 0 ? `戰吼 ${cd}` : '戰吼 空白鍵'); this.cryBtn.setAlpha(hero && cd <= 0 ? 1 : 0.6);
     const k = 200 / rules.WORLD.w, m = this.map.clear(), at = (x, y) => [12 + x * k, 621 + y * k];
+    // 小地圖的點只有幾像素大，用兩個長方形疊成圓點就夠
+    const dot = (x, y, r) => m.fillRect(x - r, y - r * 0.55, r * 2, r * 1.1).fillRect(x - r * 0.55, y - r, r * 1.1, r * 2);
     for (const x of b.buildings) m.fillStyle(x.team ? 0x7fa6c8 : 0xe8603c).fillRect(at(x.x)[0] - 3, 621 + x.y * k - 3, x.kind === 'main' ? 9 : 5, x.kind === 'main' ? 9 : 5);
-    for (const u of b.units) m.fillStyle(u.team ? 0xcfe2f2 : 0xffd23c).fillCircle(12 + u.x * k, 621 + u.y * k, u.kind === 'hero' ? 3.2 : 1.9);
-    for (const s of b.wild) m.fillStyle(0xffffff).fillCircle(12 + s.x * k, 621 + s.y * k, 2);
+    for (const u of b.units) { m.fillStyle(u.team ? 0xcfe2f2 : 0xffd23c); dot(...at(u.x, u.y), u.kind === 'hero' ? 3.2 : 1.9); }
+    m.fillStyle(0xffffff); for (const s of b.wild) dot(...at(s.x, s.y), 2);
     m.lineStyle(1.5, 0xffffff, 0.9).strokeRect(12 + this.g.vx * k, 621 + this.g.vy * k, 1280 * k, 606 * k);
   }
 
